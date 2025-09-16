@@ -1,0 +1,52 @@
+apply plugin: 'com.android.library'
+
+android {
+    compileSdkVersion project.compileSdkVersionStr
+    namespace = "de.lmu.ifi.researchime.contentabstraction"
+
+    defaultConfig {
+        minSdkVersion project.minSdkVersion
+        targetSdkVersion project.targetSdkVersionStr
+        testInstrumentationRunner 'android.support.test.runner.AndroidJUnitRunner'
+
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments = [ targetModuleName : 'RimeContentabstraction' ]
+            }
+        }
+    }
+
+
+
+    dataBinding {
+        enabled = true
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+}
+
+
+dependencies {
+    implementation project(":researchime_base")
+
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+
+
+    // stuff for the new DBFlow ORM
+    annotationProcessor "com.github.Raizlabs.DBFlow:dbflow-processor:${project.dbflow_version}"
+    implementation "com.github.Raizlabs.DBFlow:dbflow-core:${project.dbflow_version}"
+    api "com.github.Raizlabs.DBFlow:dbflow:${project.dbflow_version}"
+    implementation 'com.github.PhoneStudy:tt4j:ps.tt4j-1.0' //modified TreeTagger, old: implementation "org.annolab.tt4j:org.annolab.tt4j:1.2.1"
+    implementation 'commons-io:commons-io:2.6'
+
+    implementation 'androidx.appcompat:appcompat:1.0.0'
+    testImplementation 'junit:junit:4.12'
+    androidTestImplementation 'androidx.test:runner:1.1.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.0'
+    androidTestImplementation 'androidx.test:rules:1.1.0'
+
+
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="app.me.phonestudy.logging.keyboard">
+
+    <application>
+        <activity
+            android:name=".KeyboardLoggingSettingsActivity"
+            android:label="@string/title_activity_keyboard_logging_settings"
+            android:theme="@style/AppTheme"></activity>
+
+        <meta-data
+            android:name="app.me.phonestudy.logging.component.keyboard"
+            android:value="app.me.phonestudy.logging.keyboard.KeyboardLoggingComponent" />
+
+        <service
+            android:name=".PhoneStudyKeyboardAccessibilityService"
+            android:exported="true"
+            android:label="@string/accessibility_service_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+    </application>
+
+</manifest>
