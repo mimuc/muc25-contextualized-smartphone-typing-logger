@@ -29,19 +29,19 @@ In this project, all online features (remote-configuration of aggregation dictio
 
 In order to receive keykoard input events, the module's Accessibility service must be registered. After installing the app, the user can activate it in the phone settings _Accessibility_ -> _PhoneStudy Textverarbeitung_ -> Then turn the toggle button on. In a real study, you should either guide the user to this screen through an intent, or supervise the configuration.
 
-<img src="docs/Screenshot_20250916_141612.png" alt="screenshot of the Android Accessibility settings menu" width="400"/>
-<img src="docs/Screenshot_20250916_141521.png" alt="screenshot of the Android Accessibility settings menu" width="400"/>
+<img src="docs/Screenshot_20250916_141612.png" alt="screenshot of the Android Accessibility settings menu" width="48%"/>
+<img src="docs/Screenshot_20250916_141521.png" alt="screenshot of the Android Accessibility settings menu" width="48%"/>
 
 
 
 A log statement will confirm the service activation.
 
-<img src="docs/Screenshot%202025-09-16%20164032.png" alt="screenshot of service connected log" width="800"/>
+<img src="docs/Screenshot%202025-09-16%20164032.png" alt="screenshot of service connected log" width="95%"/>
 
 
 
 Afterwards the system will record all key inputs, alongside the input text fields meta data. You can again observe the process in the console log.
-<img src="docs/Screenshot_20250916_141739.png" alt="Android screen of a user typing into the Google search" width="400"/>
+<img src="docs/Screenshot_20250916_141739.png" alt="Android screen of a user typing into the Google search" width="48%"/>
 
 
 ![screenshot of logs that indicate the keyboard data logging](docs/Screenshot%202025-09-16%20141730.png)
