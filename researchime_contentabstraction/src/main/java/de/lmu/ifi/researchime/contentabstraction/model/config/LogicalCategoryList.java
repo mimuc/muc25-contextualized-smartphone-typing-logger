@@ -6,6 +6,8 @@ import com.raizlabs.android.dbflow.annotation.PrimaryKey;
 import com.raizlabs.android.dbflow.annotation.Table;
 import com.raizlabs.android.dbflow.structure.BaseModel;
 
+import java.util.List;
+
 import de.lmu.ifi.researchime.contentabstraction.database.DBFlowDatabase;
 
 /**
@@ -34,6 +36,15 @@ public class LogicalCategoryList extends BaseModel implements LogicalList {
      * for DBFlow only!
      */
     public LogicalCategoryList() {
+    }
+
+    public static LogicalCategoryList getDemoList() {
+        LogicalCategoryList demoList = new LogicalCategoryList();
+        demoList.setDownloaded(true);
+        demoList.setLogicallistName("demo-food");
+        demoList.setPreappyLemmaExtraction(false);
+        demoList.setLogicallistId(1L);
+        return demoList;
     }
 
     public String getLocalFilename(){

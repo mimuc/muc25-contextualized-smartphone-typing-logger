@@ -36,6 +36,14 @@ public class LogicalWordList extends BaseModel implements LogicalList {
     public LogicalWordList() {
     }
 
+    public static LogicalWordList getDemoList() {
+        LogicalWordList demoList = new LogicalWordList();
+        demoList.setDownloaded(true);
+        demoList.setLogicallistId(1L);
+        demoList.setLogicallistName("german-prenames");
+        return demoList;
+    }
+
     public String getLocalFilename(){
         return "wordlist-"+getLogicallistId()+".rime";
     }

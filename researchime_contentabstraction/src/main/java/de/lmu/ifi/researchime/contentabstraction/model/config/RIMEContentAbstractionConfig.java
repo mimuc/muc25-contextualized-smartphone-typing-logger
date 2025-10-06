@@ -6,6 +6,7 @@ import com.raizlabs.android.dbflow.annotation.Table;
 import com.raizlabs.android.dbflow.sql.language.SQLite;
 import com.raizlabs.android.dbflow.structure.BaseModel;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import de.lmu.ifi.researchime.contentabstraction.database.DBFlowDatabase;
@@ -27,28 +28,24 @@ public class RIMEContentAbstractionConfig extends BaseModel {
 
     @OneToMany(methods = {OneToMany.Method.ALL}, variableName = "logicalCategoryLists")
     public List<LogicalCategoryList> getLogicalCategoryLists() {
-        if (logicalCategoryLists == null || logicalCategoryLists.isEmpty()){
-            logicalCategoryLists = SQLite.select()
-                    .from(LogicalCategoryList.class)
-                   // .where(LogicalCategoryList_Table.parentRimeContentAbstractionConfigId.eq(id)) // TODO fix this !
-                    .queryList();
-        }
-        return logicalCategoryLists;
+        // return a pre-set local file, for demo purpose
+        LogicalCategoryList demoList = LogicalCategoryList.getDemoList();
+        List<LogicalCategoryList> list = new ArrayList<>();
+        list.add(demoList);
+        return list;
     }
 
     @OneToMany(methods = {OneToMany.Method.ALL}, variableName = "logicalWordLists")
     public List<LogicalWordList> getLogicalWordLists() {
-        if (logicalWordLists == null || logicalWordLists.isEmpty()){
-            logicalWordLists = SQLite.select()
-                    .from(LogicalWordList.class)
-                    //.where(LogicalWordList_Table.parentRimeContentAbstractionConfigId.eq(id)) // TODO fix this !
-                    .queryList();
-        }
+        // return a pre-set local file, for demo purpose
+        List<LogicalWordList> logicalWordLists = new ArrayList<>();
+        logicalWordLists.add(LogicalWordList.getDemoList());
         return logicalWordLists;
     }
 
     @OneToMany(methods = {OneToMany.Method.ALL}, variableName = "patternMatcherConfigs")
     public List<PatternMatcherConfig> getPatternMatcherConfigs() {
+        // TODO add your pattern matchers here / or put them in the database
         if (patternMatcherConfigs == null || patternMatcherConfigs.isEmpty()){
             patternMatcherConfigs = SQLite.select()
                     .from(PatternMatcherConfig.class)
